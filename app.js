@@ -30,14 +30,9 @@ const SECURITY = [
   ['✅', 'Validering', 'Allt som läses in kontrolleras',
     'localStorage, import och backup går genom validate() innan något används. Ogiltigt hoppas över.',
     'En trasig eller manipulerad fil kan inte krascha appen eller förstöra din data.'],
-  ['🔑', 'Inga hemligheter', 'Inga nycklar i koden',
-    'Inga API-nycklar, lösenord eller tokens i repot. Säkerhetskontrollen letar efter dem.',
-    'Koden är öppen på GitHub. Det som inte finns där kan inte stjälas.'],
-  ['🔍', 'Säkerhetskontroll', 'Körs före varje commit',
-    'tools/security.mjs kontrollerar CSP, farliga mönster, externa adresser, hemligheter, service worker och gemensamma filer. Agenten sakerhet granskar på djupet.',
-    'Regler som kontrolleras automatiskt glöms inte bort, inte heller om ett år.'],
-];
-const FEATURES = [
+  ['📍', 'Data bara på enheten', 'localStorage, inget annat',
+    'All data sparas i localStorage under appens prefix. Inga cookies, ingen IndexedDB, inget konto, ingen synk.',
+    'Ingen annan har en kopia. Appen vet inget om dig som den kan förlora eller sälja.'],
   ['🔐', 'Krypterad backup', 'AES-GCM 256, ett tryck',
     'Backup-filen krypteras med AES-GCM 256 och PBKDF2-SHA256 (600 000 iterationer), nytt salt och IV per fil. Lösenordet skapas automatiskt; egen kod går att välja.',
     'Datan finns bara på telefonen. En krypterad fil kan sparas i molnet eller mejlas utan att någon annan kan läsa den.'],
@@ -47,6 +42,17 @@ const FEATURES = [
   ['🗑️', 'Papperskorg och Radera allt', 'Inget försvinner av misstag',
     'Borttaget hamnar i papperskorgen. Radera all data tar bara appens egna nycklar.',
     'Trygghet att städa, och full kontroll när man vill börja om.'],
+  ['⚙️', 'Service worker bara för egna filer', 'Rör aldrig andra sidor',
+    'Service workern svarar bara på GET från appens egen origin och raderar bara appens egna cacher.',
+    'Apparna delar adress på GitHub Pages. Ingen app kan störa en annan.'],
+  ['🔑', 'Inga hemligheter', 'Inga nycklar i koden',
+    'Inga API-nycklar, lösenord eller tokens i repot. Säkerhetskontrollen letar efter dem.',
+    'Koden är öppen på GitHub. Det som inte finns där kan inte stjälas.'],
+  ['🔍', 'Säkerhetskontroll', 'Körs före varje commit',
+    'tools/security.mjs kontrollerar CSP, farliga mönster, externa adresser, hemligheter, service worker och gemensamma filer. Agenten sakerhet granskar på djupet.',
+    'Regler som kontrolleras automatiskt glöms inte bort, inte heller om ett år.'],
+];
+const FEATURES = [
   ['📱', 'Installeras som app', 'PWA, fungerar offline',
     'Service worker och manifest gör att appen kan läggas på hemskärmen och startar utan nät.',
     'Känns som en riktig app, utan App Store och utan konto.'],
@@ -159,7 +165,7 @@ function viewSecurity() {
   ];
 }
 
-const viewFeatures = () => [el('p', { class: 'intro', text: 'Det varje app får gratis. Tryck för att se varför.' }), list(FEATURES)];
+const viewFeatures = () => [el('p', { class: 'intro', text: 'Det varje app får utan extra arbete. Tryck för att se varför.' }), list(FEATURES)];
 const viewFiles = () => [
   el('p', { class: 'intro', text: 'Gemensamma filer. Ändras bara här och kopieras oförändrade till alla appar.' }),
   list(FILES),
