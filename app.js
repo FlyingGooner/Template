@@ -16,13 +16,13 @@ function el(tag, props = {}, ...kids) {
 // ---------- Content: what (vad) and why (varför) ----------
 const SECURITY = [
   ['🌐', 'Helt lokalt', 'Inga nätverksanrop',
-    'CSP-regeln connect-src \'none\' gör att sidan inte kan skicka något någonstans. Inga externa skript, typsnitt eller bilder.',
+    "CSP-regeln connect-src 'none' gör att sidan inte kan skicka något någonstans. Inga externa skript, typsnitt eller bilder.",
     'Det som aldrig skickas kan aldrig läcka. Ingen server att hacka, ingen spårning, och appen fungerar utan nät.'],
   ['🧱', 'Strikt CSP', 'Bara egna skript och stilar',
     'Content Security Policy tillåter bara appens egna filer. Inga inbäddade skript, inga on*- eller style-attribut, ingen eval.',
     'Även om något elakt skulle hamna i datan kan det inte köras. Det stoppar hela klassen av XSS-attacker.'],
   ['🔏', 'Trusted Types', 'Webbläsaren vägrar osäker HTML',
-    'require-trusted-types-for \'script\' gör att webbläsaren stoppar innerHTML och liknande.',
+    "require-trusted-types-for 'script' gör att webbläsaren stoppar innerHTML och liknande.",
     'Ett andra skyddsnät: även ett misstag i koden kan inte öppna för inskjuten kod.'],
   ['✍️', 'Säker rendering', 'textContent och el(), aldrig HTML',
     'Allt ritas som text via textContent eller el(). Länkar sätts aldrig från användarens data.',
@@ -137,7 +137,7 @@ function viewStart() {
       ['🔁', 'En fix i mallen blir en fix i alla appar.'],
     ].map(([i, t]) => el('li', {}, el('span', { 'aria-hidden': 'true', text: i }), el('span', { text: t })))),
     el('h2', { class: 'sub', text: 'Byggda från mallen' }),
-    el('div', { class: 'apps' }, APPS.map((a) => el('span', { class: 'app-chip', text: a }))),
+    el('div', { class: 'apps' }, APPS.map((a) => el('span', { class: 'app-chip', 'data-no-tr': '', text: a }))),
   ];
 }
 
@@ -154,7 +154,7 @@ function viewSecurity() {
       ['Ingen referer skickas', document.querySelector('meta[name="referrer"]')?.content === 'no-referrer'],
       ['Kryptering finns (crypto.subtle)', !!(self.crypto && self.crypto.subtle)],
     ];
-    out.replaceChildren(...rows.map(([t, ok]) => el('li', { class: ok ? 'ok' : 'bad', text: (ok ? '✓ ' : '✗ ') + t })));
+    out.replaceChildren(...rows.map(([t, ok]) => el('li', { class: ok ? 'ok' : 'bad' }, el('span', { 'aria-hidden': 'true', text: ok ? '✓ ' : '✗ ' }), el('span', { text: t }))));
     if (!rows[1][1]) out.append(el('li', { class: 'note', text: 'Den nedladdade HTML-filen måste ha skripten inbäddade. På webbsidan gäller regeln fullt ut.' }));
   };
   return [
@@ -175,9 +175,12 @@ const viewFiles = () => [
 const VIEWS = { start: viewStart, security: viewSecurity, features: viewFeatures, files: viewFiles };
 const TITLES = { start: 'Template', security: 'Säkerhet', features: 'Funktioner', files: 'Filer' };
 
+let current = null;
 function render() {
   if (sheet.open && !history.state?.sheet) sheet.close();
   const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'start';
+  if (v === current) return;   // only a sheet closed: keep the view as it is
+  current = v;
   try {
     document.getElementById('app').replaceChildren(...VIEWS[v]());
   } catch (e) {
@@ -193,6 +196,9 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', (e)
 addEventListener('popstate', render);
 
 document.getElementById('version').textContent = 'v' + self.APP_VERSION;
+const langBtn = document.getElementById('lang');
+langBtn.textContent = self.I18N.lang() === 'en' ? 'SV' : 'EN';
+langBtn.addEventListener('click', () => self.I18N.setLang(self.I18N.lang() === 'en' ? 'sv' : 'en'));
 render();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

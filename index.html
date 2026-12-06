@@ -17,7 +17,7 @@
 <body>
   <header class="topbar">
     <span id="title" class="brand">Template</span>
-    <span id="version" class="version"></span>
+    <span class="top-right"><button id="lang" class="lang-btn" type="button" aria-label="Byt språk"></button><span id="version" class="version"></span></span>
   </header>
   <main id="app"></main>
   <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
@@ -27,6 +27,8 @@
     <a class="tab" href="#features" data-view="features"><span class="ti" aria-hidden="true">✨</span>Funktioner</a>
     <a class="tab" href="#files" data-view="files"><span class="ti" aria-hidden="true">📁</span>Filer</a>
   </nav>
+  <script src="i18n.js"></script>
+  <script src="i18n-en.js"></script>
   <script src="version.js"></script>
   <script type="module" src="app.js"></script>
 </body>
