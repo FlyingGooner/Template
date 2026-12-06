@@ -16,105 +16,17 @@
 </head>
 <body>
   <header class="topbar">
-    <span class="brand"><img src="icons/icon.svg" alt="" class="logo">Template</span>
+    <span id="title" class="brand">Template</span>
     <span id="version" class="version"></span>
   </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Grunden för alla mina appar</p>
-      <h1>Börja inte från noll. Börja säkert.</h1>
-      <p class="lead">Template är mallen som Fitness buddy, Task buddy, Budget buddy, Football, Shopping buddy och Power buddy är byggda från. Den ger en ny app integritet, säkerhet, backup och offline från första raden.</p>
-      <div class="stats">
-        <div class="stat"><b>0</b><span>nätverksanrop</span></div>
-        <div class="stat"><b>0</b><span>beroenden</span></div>
-        <div class="stat"><b>256</b><span>bitars kryptering</span></div>
-        <div class="stat"><b>6</b><span>appar byggda</span></div>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Varför utgå från mallen?</h2>
-      <div class="why">
-        <article class="why-card"><span class="why-icon" aria-hidden="true">🛡️</span><h3>Säkerheten är redan gjord</h3><p>Strikt CSP, Trusted Types, validering och krypterad backup är svårt att få rätt i efterhand. Här är det på plats och granskat.</p></article>
-        <article class="why-card"><span class="why-icon" aria-hidden="true">🔒</span><h3>Användarens data stannar hos användaren</h3><p>Ingen server, inget konto och inga anrop. Det finns inget att läcka, inget att hacka och ingen integritetspolicy att skriva.</p></article>
-        <article class="why-card"><span class="why-icon" aria-hidden="true">⚡</span><h3>Snabbare till det roliga</h3><p>Installation, offline, språk, Bakåt, Ångra, Hjälp och backup finns redan. Du bygger bara det som gör din app unik.</p></article>
-        <article class="why-card"><span class="why-icon" aria-hidden="true">🧩</span><h3>Samma känsla i alla appar</h3><p>Material 3, samma navigering och samma kort i Inställningar. Den som kan en app kan alla.</p></article>
-        <article class="why-card"><span class="why-icon" aria-hidden="true">🧹</span><h3>Inget som ruttnar</h3><p>Inga beroenden och inget byggsteg. Appen fungerar om tio år utan uppdateringar av bibliotek.</p></article>
-        <article class="why-card"><span class="why-icon" aria-hidden="true">🔁</span><h3>Förbättringar sprids</h3><p>Gemensamma filer ändras här och kopieras ut. En fix i mallen blir en fix i alla appar.</p></article>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Kontrollera skydden</h2>
-      <p class="muted">Sidan har samma skydd som apparna. Tryck så läser den sina egna regler och visar vad som är påslaget, utan att skicka något.</p>
-      <button id="check" class="btn filled" type="button">Kontrollera nu</button>
-      <ul id="checks" class="checks" role="status" aria-live="polite"></ul>
-    </section>
-
-    <section class="block">
-      <h2>Vad varje app får</h2>
-      <div class="chips" role="group" aria-label="Filtrera">
-        <button class="chip on" type="button" data-filter="all">Alla</button>
-        <button class="chip" type="button" data-filter="sec">Säkerhet</button>
-        <button class="chip" type="button" data-filter="data">Data</button>
-        <button class="chip" type="button" data-filter="ux">Användning</button>
-        <button class="chip" type="button" data-filter="dev">Utveckling</button>
-      </div>
-      <div class="features">
-        <details class="feat" data-cat="sec"><summary><span class="ico" aria-hidden="true">🌐</span>Helt lokalt</summary><p>Inga nätverksanrop, inga externa skript, typsnitt eller bilder. Undantag kräver ett godkänt U-nummer i STANDARD.</p></details>
-        <details class="feat" data-cat="sec"><summary><span class="ico" aria-hidden="true">🧱</span>Strikt CSP och Trusted Types</summary><p>Bara egna skript och stilar. Inga <code>on*</code>- eller <code>style</code>-attribut, ingen <code>eval</code>.</p></details>
-        <details class="feat" data-cat="sec"><summary><span class="ico" aria-hidden="true">✍️</span>Säker rendering</summary><p>Allt ritas med <code>textContent</code>/<code>el()</code>, aldrig <code>innerHTML</code>. Länkar sätts aldrig från data.</p></details>
-        <details class="feat" data-cat="sec"><summary><span class="ico" aria-hidden="true">✅</span>Validering av allt som läses in</summary><p>localStorage, import och backup går genom <code>validate()</code>. Ogiltigt hoppas över, inget kraschar.</p></details>
-        <details class="feat" data-cat="sec"><summary><span class="ico" aria-hidden="true">🔍</span>Säkerhetskontroll före commit</summary><p><code>tools/security.mjs</code> kontrollerar CSP, farliga mönster, externa adresser, hemligheter, service worker och gemensamma filer. Agenten <code>sakerhet</code> granskar på djupet.</p></details>
-        <details class="feat" data-cat="data"><summary><span class="ico" aria-hidden="true">🔐</span>Krypterad backup-fil</summary><p>AES-GCM 256 och PBKDF2-SHA256 med 600 000 iterationer, nytt salt och IV per fil. Lösenordet skapas automatiskt; egen kod går att välja.</p></details>
-        <details class="feat" data-cat="data"><summary><span class="ico" aria-hidden="true">↩️</span>Säker import med Ångra</summary><p>Filen kontrolleras först, du ser en sammanfattning och bekräftar. Fel ändrar ingenting, och allt kan ångras.</p></details>
-        <details class="feat" data-cat="data"><summary><span class="ico" aria-hidden="true">🗑️</span>Radera all data</summary><p>Tar bort appens egna nycklar och inget annat. Papperskorg och Ångra där något tas bort.</p></details>
-        <details class="feat" data-cat="data"><summary><span class="ico" aria-hidden="true">⏰</span>Påminnelse om backup</summary><p>Varje vecka, varje månad eller av.</p></details>
-        <details class="feat" data-cat="ux"><summary><span class="ico" aria-hidden="true">📱</span>Installeras som app</summary><p>PWA som fungerar offline, med instruktion för Android och iPhone.</p></details>
-        <details class="feat" data-cat="ux"><summary><span class="ico" aria-hidden="true">🎨</span>Material 3, ljust och mörkt</summary><p>Samma komponenter, former och färgroller i alla appar. Bara nyckelfärgen skiljer.</p></details>
-        <details class="feat" data-cat="ux"><summary><span class="ico" aria-hidden="true">🌍</span>Svenska och engelska</summary><p><code>i18n.js</code> översätter allt som ritas. Språket väljs i välkomstrutan.</p></details>
-        <details class="feat" data-cat="ux"><summary><span class="ico" aria-hidden="true">⬅️</span>Bakåt som fungerar</summary><p>Flikar och lager blir steg i historiken, så telefonens Bakåt gör det man väntar sig.</p></details>
-        <details class="feat" data-cat="ux"><summary><span class="ico" aria-hidden="true">📄</span>Hela appen i en fil</summary><p>Ladda ner (HTML) ger en fil som fungerar utan nät och utan installation.</p></details>
-        <details class="feat" data-cat="dev"><summary><span class="ico" aria-hidden="true">📦</span>Inga beroenden, inget byggsteg</summary><p>Ren JavaScript med ES-moduler. Öppna filen så kör den.</p></details>
-        <details class="feat" data-cat="dev"><summary><span class="ico" aria-hidden="true">🧪</span>Tester utan nät</summary><p>Enhetstester i Node och UI-tester i Chromium, med låst datum och testdata.</p></details>
-        <details class="feat" data-cat="dev"><summary><span class="ico" aria-hidden="true">🛟</span>Aldrig blank skärm</summary><p>Vid fel visas en felruta med en väg vidare, till exempel backup eller radera.</p></details>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Starta en ny app</h2>
-      <p class="muted">Bocka av medan du går. <span id="progress-text"></span></p>
-      <progress id="progress" class="bar" max="7" value="0" aria-label="Klara steg"></progress>
-      <ol class="steps">
-        <li><label><input type="checkbox"><span>Kopiera Task buddy eller mallen till ett nytt repo</span></label></li>
-        <li><label><input type="checkbox"><span>Skriv <code>docs/SPEC.md</code> och <code>CLAUDE.md</code> först</span></label></li>
-        <li><label><input type="checkbox"><span>Byt namn, prefix (<code>xx.</code>), cacheprefix och nyckelfärg</span></label></li>
-        <li><label><input type="checkbox"><span>Kopiera gemensamma filer oförändrade</span></label></li>
-        <li><label><input type="checkbox"><span>Bygg vyerna, en fil per vy i <code>views/</code></span></label></li>
-        <li><label><input type="checkbox"><span>Kör <code>tools/security.mjs</code> och testerna</span></label></li>
-        <li><label><input type="checkbox"><span>Lägg till appen i Alla mina appar i alla appar</span></label></li>
-      </ol>
-    </section>
-
-    <section class="block">
-      <h2>Gemensamma filer</h2>
-      <ul class="files">
-        <li><code>backup.js</code><span>Krypterad backup-fil</span></li>
-        <li><code>i18n.js</code><span>Svenska → engelska</span></li>
-        <li><code>install.js</code><span>Installera som app</span></li>
-        <li><code>tools/security.mjs</code><span>Säkerhetskontroll</span></li>
-        <li><code>tools/build-single.mjs</code><span>Appen i en fil</span></li>
-        <li><code>tools/ui-run.js</code><span>UI-tester</span></li>
-      </ul>
-      <p class="muted">Ändras bara här och kopieras oförändrade till alla appar.</p>
-    </section>
-
-    <footer class="foot">
-      <a class="btn tonal" href="https://github.com/FlyingGooner/Template" target="_blank" rel="noopener">Se koden på GitHub</a>
-      <p class="muted">Inget konto · inga anrop · ingen spårning</p>
-    </footer>
-  </main>
+  <main id="app"></main>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+  <nav class="tabbar" aria-label="Vyer">
+    <a class="tab" href="#start" data-view="start"><span class="ti" aria-hidden="true">🏠</span>Start</a>
+    <a class="tab" href="#security" data-view="security"><span class="ti" aria-hidden="true">🛡️</span>Säkerhet</a>
+    <a class="tab" href="#features" data-view="features"><span class="ti" aria-hidden="true">✨</span>Funktioner</a>
+    <a class="tab" href="#files" data-view="files"><span class="ti" aria-hidden="true">📁</span>Filer</a>
+  </nav>
   <script src="version.js"></script>
   <script type="module" src="app.js"></script>
 </body>
