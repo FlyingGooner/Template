@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1f1f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <title>Template</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Template</span>
+    <span id="version" class="version"></span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Det här är en template-app</h2>
+      <p class="lead">Alla mina appar utgår från den här mallen. Här finns de gemensamma filerna och reglerna som varje app följer. En ny app byggs genom att kopiera mallen och byta namn, prefix, färg och vyer.</p>
+    </section>
+
+    <section class="card">
+      <h2>Integritet och säkerhet</h2>
+      <ul>
+        <li><strong>Helt lokalt.</strong> Inga nätverksanrop (CSP <code>connect-src 'none'</code>), inga externa skript, typsnitt eller bilder. Undantag kräver ett godkänt U-nummer.</li>
+        <li><strong>Ingen server, inget konto,</strong> ingen inloggning, ingen synk, ingen spårning.</li>
+        <li><strong>Data bara i <code>localStorage</code></strong> under appens prefix. Inga cookies, ingen IndexedDB.</li>
+        <li><strong>Strikt CSP och Trusted Types.</strong> Bara egna skript och stilar, inga <code>on*</code>- eller <code>style</code>-attribut.</li>
+        <li><strong>Säker rendering.</strong> Bara <code>textContent</code>/<code>el()</code>, aldrig <code>innerHTML</code>; länkar aldrig från data.</li>
+        <li><strong>Validering.</strong> All data som läses in går genom <code>validate()</code> innan den används; ogiltigt hoppas över.</li>
+        <li><strong>Inga nycklar eller hemligheter</strong> i koden.</li>
+        <li><strong>Aldrig blank skärm.</strong> Vid fel visas en felruta med en väg vidare.</li>
+        <li><strong>Säkerhetskontroll före commit:</strong> <code>tools/security.mjs</code> och granskningsagenten.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Krypterad backup (U5)</h2>
+      <ul>
+        <li>Backup-filen är alltid krypterad: AES-GCM 256, PBKDF2-SHA256 med 600 000 iterationer, nytt salt och IV per fil.</li>
+        <li>Lösenordet skapas automatiskt och sparas på enheten. Egen kod, Visa och Kopiera finns.</li>
+        <li>Inläsning kontrolleras först. Du ser en sammanfattning och bekräftar, och kan sedan Ångra. Ett fel ändrar ingenting.</li>
+        <li>Påminnelse om backup, och Radera all data sist i kortet Data.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Gemensamma funktioner</h2>
+      <ul>
+        <li><strong>Mobil-först PWA:</strong> fungerar offline och kan installeras på Android och iPhone.</li>
+        <li><strong>Material 3:</strong> samma stil i alla appar, med ljust och mörkt tema.</li>
+        <li><strong>Svenska och engelska:</strong> språket väljs i välkomstrutan och under Inställningar.</li>
+        <li><strong>Navigering:</strong> flikar nederst. Bakåt fungerar steg för steg, även i dialoger.</li>
+        <li><strong>Ångra och papperskorg</strong> när något tas bort eller ändras mycket.</li>
+        <li><strong>Hjälp i appen,</strong> byggd från manualen.</li>
+        <li><strong>Hela appen i en fil:</strong> Ladda ner (HTML) under Inställningar.</li>
+        <li><strong>Alla mina appar:</strong> en lista med länkar till de andra apparna.</li>
+        <li><strong>Inga beroenden, inget byggsteg.</strong> Ren JavaScript och tester som aldrig använder nätet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Gemensamma filer</h2>
+      <ul>
+        <li><code>backup.js</code>: krypterad backup-fil.</li>
+        <li><code>i18n.js</code>: översättning från svenska till engelska.</li>
+        <li><code>install.js</code>: knappen Installera som app.</li>
+        <li><code>tools/security.mjs</code>: säkerhetskontroll.</li>
+        <li><code>tools/build-single.mjs</code>: bygger hela appen i en fil.</li>
+        <li><code>tools/node-unit.mjs</code>, <code>unit-plain.mjs</code>, <code>ui-run.js</code>: testverktyg.</li>
+      </ul>
+      <p>Filerna ändras bara här och kopieras sedan oförändrade till alla appar.</p>
+    </section>
+  </main>
+  <script src="version.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
