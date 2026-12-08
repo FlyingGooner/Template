@@ -40,4 +40,6 @@ const fs = require('fs');
   for (const r of res) if (r[0] === 'FAIL') console.log('FAIL', r[1], '\n   ', r[2]);
   console.log(file, res.filter((r) => r[0] === 'ok').length, 'ok,', res.filter((r) => r[0] !== 'ok').length, 'fail; pageerrors', errs.slice(0, 5));
   await b.close();
+  // 2026-12-08: fel ger exit 1 (tidigare alltid 0, så att test-all och release missade fel).
+  if (!res.length || res.some((r) => r[0] !== 'ok') || errs.length) process.exitCode = 1;
 })();
