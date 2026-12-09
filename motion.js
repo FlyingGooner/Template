@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   const mq = self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  const dark = () => { const m = getComputedStyle(document.body).backgroundColor.match(/\d+(\.\d+)?/g); if (!m) return false; const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) < 128; };
   const reduced = () => !!(mq && mq.matches);
   const exact = () => navigator.webdriver && !self.M3_FORCE;
   const ROWS = 'li, tr, .card';
@@ -178,6 +179,8 @@
     if (reduced() || e.button > 0) return;
     const t = e.target.closest && e.target.closest('button, .btn, .chip, .seg, [role="button"], [role="tab"], summary, a[href], li[tabindex], label.row');
     if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+    // Ingen ripple i mörkt läge (en ljus platta ser billig ut) eller i menyraden (där växer markeringen i stället).
+    if (t.closest('.tabbar, #nav') || dark()) return;
     const r = t.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
     const cs = getComputedStyle(t), host = t.closest('dialog[open]') || document.body;
     const box = document.createElement('div'); box.className = 'm3-rip'; box.setAttribute('aria-hidden', 'true');
