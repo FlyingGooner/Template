@@ -59,7 +59,8 @@
     if (origin) return growCharts();
     let i = 0;
     main.querySelectorAll('.card, section > h2, .view > *').forEach((c) => {
-      if (i >= 8 || c.closest('[hidden]') || kids.includes(c)) return;   // 2026-12-10: ett element som redan glider får ingen andra animering (blinkade och skakade) const r = c.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0 || !r.height) return;
+      if (i >= 8 || c.closest('[hidden]') || kids.includes(c)) return;   // 2026-12-10: ett element som redan glider får ingen andra animering (blinkade och skakade)
+      const r = c.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0 || !r.height) return;   // 2026-12-10: bara kort som syns (raden låg förut i kommentaren)
       c.style.animationDelay = (i++ * 30) + 'ms'; cls(c, 'm3-stagger', 400 + i * 30);
       setTimeout(() => { c.style.animationDelay = ''; }, 420 + i * 35);
     });
@@ -243,7 +244,7 @@
 
   function start() {
     main = document.querySelector('main'); if (!main) return;
-    obs.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });   // hidden: appar som byter flik genom att dölja sektioner (Budget buddy)
+    obs.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });   // open (2026-12-10): utfällning glider samma bildruta (toggle kom en bild för sent och raderna blinkade); hidden: appar som byter flik genom att dölja sektioner (Budget buddy)
     addEventListener('pointerdown', (e) => { lastPt = [e.clientX, e.clientY]; take(); }, true);
     addEventListener('click', (e) => {
       const bs = navButtons(), b = e.target.closest && e.target.closest('.tabbar button, #nav button, .tabbar a, #nav a');
