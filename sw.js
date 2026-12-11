@@ -2,7 +2,7 @@
 // Deletes only its own 'tp-' caches: the apps share an origin on GitHub Pages.
 importScripts('version.js');
 const CACHE_VERSION = 'tp-' + self.APP_VERSION;
-const ASSETS = ['./', 'index.html', 'styles.css', 'motion.css', 'motion.js', 'app.js', 'version.js', 'i18n.js', 'i18n-en.js', 'manifest.webmanifest',
+const ASSETS = ['./', 'index.html', 'styles.css', 'motion.css', 'polish.css', 'motion.js', 'app.js', 'version.js', 'i18n.js', 'i18n-en.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
