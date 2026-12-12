@@ -114,7 +114,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
     --inverse-surface: #2c3134; --inverse-on-surface: #edf1f5; --inverse-primary: #8dcff1; --scrim: #000000;
     --shadow: #000000;
     --surface: #ffffff; --surface-bright: #ffffff; --surface-dim: #dcdcdf; --surface-container-lowest: #ffffff; --surface-container-low: #f7f7f8;
-    --surface-container: #f1f1f3; --surface-container-high: #ebebed; --surface-container-highest: #e5e5e8;   /* ljust tema: alltid vit bakgrund och neutrala grå ytor, ingen färgton (användarens beslut 2026-12-12) */
+    --surface-container: #f1f1f3; --surface-container-high: #ebebed; --surface-container-highest: #e5e5e8;
+    --on-surface: #1b1b1d; --on-surface-variant: #46464a; --outline: #76767a; --outline-variant: #c7c7cb; --inverse-surface: #303033; --inverse-on-surface: #f2f2f4;
+    /* neutrala ytor och text i ljust tema: vit bakgrund, grått, ingen ton av appens färg (användarens beslut 2026-12-12) */
     --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
   }
   @media (prefers-color-scheme: dark) { :root {
@@ -127,6 +129,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
     --on-surface: #dfe3e7; --on-surface-variant: #c0c7cd; --outline: #8a9297; --outline-variant: #40484c;
     --inverse-surface: #dfe3e7; --inverse-on-surface: #2c3134; --inverse-primary: #166683; --scrim: #000000;
     --shadow: #000000;
+    --surface: #121214; --surface-bright: #38383b; --surface-dim: #121214; --surface-container-lowest: #0d0d0f; --surface-container-low: #1a1a1c;
+    --surface-container: #1e1e20; --surface-container-high: #29292b; --surface-container-highest: #343436;
+    --on-surface: #e4e4e6; --on-surface-variant: #c7c7cb; --outline: #909094; --outline-variant: #46464a; --inverse-surface: #e4e4e6; --inverse-on-surface: #303033;
+    /* neutrala ytor och text i mörkt tema: ingen ton av appens färg (användarens beslut 2026-12-12) */
     --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
   } }
 /* M3-tokens:end */
