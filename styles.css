@@ -113,6 +113,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
     --on-surface: #171c1f; --on-surface-variant: #40484c; --outline: #71787d; --outline-variant: #c0c7cd;
     --inverse-surface: #2c3134; --inverse-on-surface: #edf1f5; --inverse-primary: #8dcff1; --scrim: #000000;
     --shadow: #000000;
+    --surface: #ffffff; --surface-bright: #ffffff; --surface-dim: #dcdcdf; --surface-container-lowest: #ffffff; --surface-container-low: #f7f7f8;
+    --surface-container: #f1f1f3; --surface-container-high: #ebebed; --surface-container-highest: #e5e5e8;   /* ljust tema: alltid vit bakgrund och neutrala grå ytor, ingen färgton (användarens beslut 2026-12-12) */
     --bg: var(--surface); --card: var(--surface-container); --line: var(--outline-variant); --muted: var(--on-surface-variant);
   }
   @media (prefers-color-scheme: dark) { :root {
