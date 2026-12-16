@@ -15,6 +15,13 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="polish.css">
+  <!-- 2026-12-16: skripten i <head> med defer och blocking="render": sidan målas först när appen har ritat sin vy (ingen tom ram under laddningen). -->
+  <script defer blocking="render" src="i18n.js"></script>
+  <script defer blocking="render" src="i18n-en.js"></script>
+  <script defer blocking="render" src="version.js"></script>
+  <script defer blocking="render" src="motion.js"></script>
+  <script defer blocking="render" src="polish.js"></script>
+  <script type="module" blocking="render" src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,11 +36,5 @@
     <a class="tab" href="#features" data-view="features"><span class="ti" aria-hidden="true">✨</span>Funktioner</a>
     <a class="tab" href="#files" data-view="files"><span class="ti" aria-hidden="true">📁</span>Filer</a>
   </nav>
-  <script defer src="i18n.js"></script>
-  <script defer src="i18n-en.js"></script>
-  <script defer src="version.js"></script>
-  <script defer src="motion.js"></script>
-  <script defer src="polish.js"></script>
-  <script type="module" src="app.js"></script>
 </body>
 </html>
