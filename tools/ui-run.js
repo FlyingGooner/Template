@@ -1,6 +1,6 @@
 // ui-run.js – kör en apps tools/tests/ui.test.js (T-API: test/eq/ok/wait/real/until/$) mot single-HTML-bygget i Chromium (Playwright),
 // utan Edge. Låser "idag" från today.txt, läser in ui-seed.json, laddar ui-before.js (t.ex. fejkad ESPN) och stoppar allt nät.
-// Kör: node ui-run.js /sökväg/till/appen <app>.html   (UITEST=annan-fil.js för en annan testfil). Skapad 2026-11-28 i en molnsession.
+// Kör: node ui-run.js /sökväg/till/appen <app>.html   (UITEST=annan-fil.js för en annan testfil; UIMEDIA=se nedan). Skapad 2026-11-28 i en molnsession.
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
@@ -26,6 +26,11 @@ const fs = require('fs');
   }, [today, seed]);
   if (before) await ctx.addInitScript(before);
   const p = await ctx.newPage();
+  // E82 (2026-12-16): UIMEDIA="prefers-contrast=more,prefers-reduced-transparency=reduce" kör testerna med glaset avstängt.
+  if (process.env.UIMEDIA) {
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Emulation.setEmulatedMedia', { features: process.env.UIMEDIA.split(',').map((x) => { const [name, value] = x.split('='); return { name, value }; }) });
+  }
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   p.on('dialog', (d) => d.accept());
   await p.goto('file://' + dir + '/' + file);
