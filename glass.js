@@ -181,10 +181,10 @@
   const seenStories = new WeakSet();
   function storiesIn() {
     if (still()) return;
-    document.querySelectorAll('.g-stories').forEach((r) => { if (seenStories.has(r)) return; seenStories.add(r); if (r.offsetParent !== null && !sessionStorageSeen(r)) r.classList.add('g-in'); });
+    document.querySelectorAll('.g-stories').forEach((r) => { if (seenStories.has(r)) return; seenStories.add(r); if (r.offsetParent !== null && !seenThisStart(r)) r.classList.add('g-in'); });
   }
   const shownRows = new Set();
-  function sessionStorageSeen(r) { const k = r.id || r.className; if (shownRows.has(k)) return true; shownRows.add(k); return false; }   // bara första gången per rad och start (ingen lagring)
+  function seenThisStart(r) { const k = r.id || r.className; if (shownRows.has(k)) return true; shownRows.add(k); return false; }   // bara första gången per rad och start (ingen lagring)
 
   // Dra nedåt för att uppdatera (bara appar med html[data-ptr]).
   function pullToRefresh() {
