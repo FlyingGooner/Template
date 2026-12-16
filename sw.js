@@ -23,7 +23,13 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
+// 2026-12-16 (snabbare start): leta först efter exakt adress i appens egen cache. Apparna delar origin, så caches.match utan
+// cachenamn sökte i alla appars cachar, och ignoreSearch gör att hela cachen gås igenom – för varje fil vid varje start.
+// Reserv som förut (t.ex. en adress med ?-parametrar).
+function fromCache(req) {
+  return caches.open(CACHE_VERSION).then((c) => c.match(req)).then((r) => r || caches.match(req, { ignoreSearch: true }));
+}
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request)));
+  e.respondWith(fromCache(e.request).then((r) => r || fetch(e.request)));
 });
